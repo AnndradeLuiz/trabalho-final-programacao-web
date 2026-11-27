@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Meu Painel e Anúncios | Marketplace Universitário UFOPA</title>
+  <meta name="description" content="Gerencie seu perfil, métricas de reputação, anúncios de venda e doação, compras com QR Code e confirmações de entrega.">
+  <link rel="stylesheet" href="css/tokens.css?v=16">
+  <link rel="stylesheet" href="css/base.css?v=16">
+  <link rel="stylesheet" href="css/components.css?v=16">
+</head>
+<body>
+  <a href="#conteudo-principal" class="skip-link">Ir para o conteúdo principal</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-mark" aria-hidden="true">U</span>
+        <span>Vitrine UFOPA</span>
+      </a>
+      <nav aria-label="Navegação principal">
+        <ul class="nav-links">
+          <li><a href="index.html">Explorar vitrine</a></li>
+          <li id="nav-auth-area"></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo-principal" class="wrap" style="padding-block:2rem;">
+    <div id="perfil-visao-principal">
+      <h1 style="margin-top:0;">Meu Painel Universitário</h1>
+
+      <section class="painel-box" aria-labelledby="titulo-perfil">
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:1rem;">
+        <div style="display:flex; align-items:center; gap:1rem;">
+          <img id="perfil-avatar" src="" alt="Foto de perfil do aluno" width="76" height="76" style="border-radius:50%; object-fit:cover; border:2px solid var(--cor-verde); display:none;">
+          <div>
+            <h2 id="titulo-perfil" style="margin:0;"></h2>
+            <p id="perfil-subtitulo" style="margin:0.25rem 0 0;"></p>
+          </div>
+        </div>
+      </div>
+
+      <div id="perfil-metricas" class="metricas-grid" aria-live="polite"></div>
+
+      <div style="display:flex; flex-wrap:wrap; gap:0.75rem; margin-top:1rem;">
+        <button type="button" id="btn-acao-editar-perfil" class="btn btn-secondary">
+          Editar minhas informações
+        </button>
+        <button type="button" id="btn-acao-anunciar" class="btn btn-accent">
+          Anunciar
+        </button>
+      </div>
+    </section>
+
+    <section class="painel-box" aria-labelledby="titulo-meus-anuncios">
+      <h2 id="titulo-meus-anuncios" style="margin-top:0;">Meus anúncios</h2>
+      <ul id="lista-meus-anuncios" class="anuncios-grid"></ul>
+    </section>
+
+    <section id="sec-transacoes" class="painel-box" aria-labelledby="titulo-transacoes">
+      <h2 id="titulo-transacoes" style="margin-top:0;">Minhas Compras e Vendas</h2>
+      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); gap:1.5rem;">
+        <div>
+          <h3>Compras / Reservas (<span id="cont-compras">0</span>)</h3>
+          <div id="lista-compras">0 compras registradas.</div>
+        </div>
+        <div>
+          <h3>Vendas (<span id="cont-vendas">0</span>)</h3>
+          <div id="lista-vendas">0 vendas registradas.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="painel-box" aria-labelledby="titulo-conversas">
+      <h2 id="titulo-conversas" style="margin-top:0;">Mensagens e Dúvidas (<span id="cont-conversas">0</span>)</h2>
+      <div id="lista-conversas">Nenhuma mensagem no momento.</div>
+    </section>
+    </div>
+
+    <section id="sec-editar-perfil" hidden aria-labelledby="titulo-editar-perfil" style="max-width:34rem; margin:0 auto; padding-block:0.25rem;">
+      <h1 style="margin-top:0; text-align:center;">Editar Minhas Informações</h1>
+      <p style="text-align:center; color:var(--cor-texto-secundario);">
+        Atualize seus dados acadêmicos, foto e disponibilidade no campus da UFOPA.
+      </p>
+
+      <div class="painel-box">
+        <h2 id="titulo-editar-perfil" style="margin-top:0;">Dados do Discente</h2>
+        <form id="form-perfil">
+          <div class="form-grupo">
+            <label for="perf-nome">Nome completo</label>
+            <input type="text" id="perf-nome" name="nome" required>
+          </div>
+          <div class="form-grupo">
+            <label for="perf-curso">Curso</label>
+            <select id="perf-curso" name="curso" required>
+              <option value="Sistemas de Informação">Sistemas de Informação</option>
+              <option value="Ciência da Computação">Ciência da Computação</option>
+              <option value="Biotecnologia">Biotecnologia</option>
+              <option value="Engenharia Florestal">Engenharia Florestal</option>
+              <option value="Agronomia">Agronomia</option>
+              <option value="Direito">Direito</option>
+              <option value="Engenharia Física">Engenharia Física</option>
+              <option value="Gestão Ambiental">Gestão Ambiental</option>
+              <option value="Letras">Letras</option>
+              <option value="Pedagogia">Pedagogia</option>
+              <option value="Zootecnia">Zootecnia</option>
+            </select>
+          </div>
+          <div class="form-grupo">
+            <label for="perf-campus">Campus</label>
+            <select id="perf-campus" name="campus" required>
+              <option value="UFOPA Tapajós">UFOPA Tapajós</option>
+              <option value="UFOPA Rondon">UFOPA Rondon</option>
+            </select>
+          </div>
+          <fieldset class="form-grupo" style="border:none; padding:0;">
+            <legend style="font-weight:700; font-size:0.88rem; margin-bottom:0.35rem;">Dias e horários na universidade</legend>
+            <div id="perf-disponibilidade-bloco"></div>
+          </fieldset>
+          <div class="form-grupo">
+            <label for="perf-foto">Nova foto de perfil (até 5 MB)</label>
+            <input type="file" id="perf-foto" name="foto_perfil" accept="image/jpeg,image/png,image/webp">
+          </div>
+          <button type="submit" class="btn btn-accent" style="width:100%;">Salvar alterações</button>
+        </form>
+
+        <div style="margin-top:1.25rem; padding-top:1rem; border-top:1px solid var(--cor-borda); text-align:center;">
+          <p style="margin:0 0 0.6rem; font-size:0.92rem;">Não quer alterar nada agora?</p>
+          <button type="button" id="btn-cancelar-perfil" class="btn btn-secondary" style="width:100%;">
+            Voltar para o perfil
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section id="sec-form-anuncio" hidden aria-labelledby="titulo-form-anuncio" style="max-width:34rem; margin:0 auto; padding-block:0.25rem;">
+      <h1 id="titulo-tela-anuncio" style="margin-top:0; text-align:center;">Publicar Novo Anúncio</h1>
+      <p id="subtitulo-form-anuncio" style="text-align:center; color:var(--cor-texto-secundario);">
+        Preencha os detalhes do produto ou doação para os alunos da UFOPA.
+      </p>
+
+      <div class="painel-box">
+        <h2 id="titulo-form-anuncio" style="margin-top:0;">Dados do Anúncio</h2>
+        <form id="form-anuncio">
+          <input type="hidden" id="anuncio-edit-id" value="">
+          <div class="form-grupo">
+            <label for="an-titulo">Título do produto</label>
+            <input type="text" id="an-titulo" name="titulo" required>
+          </div>
+          <div class="form-grupo">
+            <label for="an-categoria">Categoria</label>
+            <select id="an-categoria" name="categoria_id" required></select>
+          </div>
+          <div class="form-grupo">
+            <label for="an-curso">Curso relacionado</label>
+            <select id="an-curso" name="curso" required>
+              <option value="Sistemas de Informação">Sistemas de Informação</option>
+              <option value="Ciência da Computação">Ciência da Computação</option>
+              <option value="Biotecnologia">Biotecnologia</option>
+              <option value="Engenharia Florestal">Engenharia Florestal</option>
+              <option value="Agronomia">Agronomia</option>
+              <option value="Direito">Direito</option>
+              <option value="Engenharia Física">Engenharia Física</option>
+              <option value="Gestão Ambiental">Gestão Ambiental</option>
+              <option value="Letras">Letras</option>
+              <option value="Pedagogia">Pedagogia</option>
+              <option value="Zootecnia">Zootecnia</option>
+            </select>
+          </div>
+          <div class="form-grupo">
+            <label for="an-campus">Campus</label>
+            <select id="an-campus" name="campus" required>
+              <option value="UFOPA Tapajós">UFOPA Tapajós</option>
+              <option value="UFOPA Rondon">UFOPA Rondon</option>
+            </select>
+          </div>
+          <div class="form-grupo">
+            <label for="an-local">Ponto de encontro no campus</label>
+            <input type="text" id="an-local" name="local_entrega" required placeholder="Ex: Bloco B - Hall de Entrada">
+          </div>
+          <fieldset class="form-grupo" style="border:none; padding:0;">
+            <legend style="font-weight:700; font-size:0.88rem; margin-bottom:0.35rem;">Dias e horários disponíveis no campus</legend>
+            <div id="an-disponibilidade-bloco"></div>
+          </fieldset>
+          <fieldset class="form-grupo" style="border:1.5px solid var(--cor-borda); border-radius:12px; padding:0.9rem; background: var(--cor-superficie);">
+            <legend style="font-weight:700; font-size:0.88rem; padding:0 0.4rem;">Vai doar esse item?</legend>
+            <div style="display:flex; flex-wrap:wrap; gap:1.25rem;">
+              <label style="display:flex; align-items:center; gap:0.4rem; cursor:pointer;">
+                <input type="radio" name="tipo" value="venda" id="an-doar-nao" checked> Não (Venda)
+              </label>
+              <label style="display:flex; align-items:center; gap:0.4rem; cursor:pointer;">
+                <input type="radio" name="tipo" value="doacao" id="an-doar-sim"> Sim (Doação gratuita)
+              </label>
+            </div>
+          </fieldset>
+          <div class="form-grupo" id="grupo-an-valor">
+            <label for="an-valor">Valor (R$)</label>
+            <input type="number" id="an-valor" name="valor" step="0.01" min="0" value="0">
+          </div>
+          <fieldset id="fieldset-pagamento" class="form-grupo" style="border:1.5px solid var(--cor-borda); border-radius:12px; padding:0.9rem; background: var(--cor-superficie);">
+            <legend style="font-weight:700; font-size:0.88rem; padding:0 0.4rem;">Formas de pagamento aceitas</legend>
+            <div style="display:flex; flex-wrap:wrap; gap:1rem; margin-bottom:0.6rem;">
+              <label style="display:flex; align-items:center; gap:0.4rem; cursor:pointer;">
+                <input type="checkbox" name="an-forma-pgto" value="pix" checked> Pix
+              </label>
+              <label style="display:flex; align-items:center; gap:0.4rem; cursor:pointer;">
+                <input type="checkbox" name="an-forma-pgto" value="cartao" id="an-pgto-cartao" checked> Cartão (Débito / Crédito)
+              </label>
+              <label style="display:flex; align-items:center; gap:0.4rem; cursor:pointer;">
+                <input type="checkbox" name="an-forma-pgto" value="dinheiro" checked> Dinheiro físico
+              </label>
+            </div>
+            <div id="bloco-config-cartao" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap:0.75rem; padding-top:0.6rem; border-top:1px dashed var(--cor-borda);">
+              <label style="display:flex; align-items:center; gap:0.4rem; cursor:pointer; grid-column: 1 / -1;">
+                <input type="checkbox" id="an-aceita-parcelamento" name="aceita_parcelamento"> Aceitar parcelamento no cartão de crédito
+              </label>
+              <div class="form-grupo" id="grupo-parcelas" hidden style="margin:0;">
+                <label for="an-max-parcelas">Máximo de parcelas</label>
+                <select id="an-max-parcelas" name="max_parcelas">
+                  <option value="1">1x</option>
+                  <option value="2">Até 2x</option>
+                  <option value="3">Até 3x</option>
+                  <option value="4">Até 4x</option>
+                  <option value="5">Até 5x</option>
+                  <option value="6">Até 6x</option>
+                  <option value="7">Até 7x</option>
+                  <option value="8">Até 8x</option>
+                  <option value="9">Até 9x</option>
+                  <option value="10">Até 10x</option>
+                  <option value="11">Até 11x</option>
+                  <option value="12">Até 12x</option>
+                </select>
+              </div>
+              <div class="form-grupo" id="grupo-juros" hidden style="margin:0;">
+                <label for="an-juros">Juros no parcelamento</label>
+                <select id="an-juros" name="parcelamento_com_juros">
+                  <option value="false">Sem juros</option>
+                  <option value="true">Com juros</option>
+                </select>
+              </div>
+              <div class="form-grupo" id="grupo-taxa-juros" hidden style="margin:0;">
+                <label for="an-taxa-juros">Taxa de juros ao mês (%)</label>
+                <input type="number" id="an-taxa-juros" name="taxa_juros_mensal" step="0.01" min="0.01" max="100" placeholder="Ex: 2.5">
+              </div>
+            </div>
+          </fieldset>
+          <div class="form-grupo">
+            <label for="an-descricao">Descrição detalhada</label>
+            <textarea id="an-descricao" name="descricao" required></textarea>
+          </div>
+          <div class="form-grupo">
+            <label for="an-midias">Fotos e vídeos (máx. 10 arquivos; 5 MB/foto, 25 MB/vídeo)</label>
+            <input type="file" id="an-midias" name="midias" multiple accept="image/jpeg,image/png,image/webp,video/mp4,video/webm">
+          </div>
+          <button type="submit" id="btn-salvar-anuncio" class="btn btn-accent" style="width:100%;">Publicar anúncio</button>
+        </form>
+
+        <div style="margin-top:1.25rem; padding-top:1rem; border-top:1px solid var(--cor-borda); text-align:center;">
+          <p style="margin:0 0 0.6rem; font-size:0.92rem;">Desistiu de publicar ou editar?</p>
+          <button type="button" id="btn-cancelar-edicao" class="btn btn-secondary" style="width:100%;">
+            Voltar para o perfil
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="modal-scanner" class="modal-box" aria-labelledby="titulo-scanner">
+    <div class="modal-header">
+      <h2 id="titulo-scanner">Confirmar entrega na UFOPA</h2>
+      <button type="button" id="btn-fechar-scanner" class="btn btn-secondary">Fechar</button>
+    </div>
+    <p>Escaneie o QR Code na tela do comprador pela câmera ou digite o código alfanumérico abaixo:</p>
+    <video id="video-scanner" autoplay playsinline style="width:100%; max-height:260px; border-radius:12px; background:#104E30; margin-bottom:1rem;"></video>
+    <form id="form-confirmar-codigo">
+      <input type="hidden" id="scanner-transacao-id">
+      <div class="form-grupo">
+        <label for="input-codigo-manual">Código de confirmação</label>
+        <input type="text" id="input-codigo-manual" required placeholder="UFOPA-XXXXXXXXXX" style="font-family:var(--fonte-mono); text-transform:uppercase;">
+      </div>
+      <button type="submit" class="btn btn-accent" style="width:100%;">Confirmar entrega e liberar valor</button>
+    </form>
+  </dialog>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p style="margin:0;">Marketplace Universitário UFOPA</p>
+      <nav aria-label="Links institucionais">
+        <ul class="footer-links">
+          <li><a href="privacidade.html">Política de Privacidade</a></li>
+          <li><a href="termos.html">Termos de Uso</a></li>
+        </ul>
+      </nav>
+    </div>
+  </footer>
+
+  <script type="module" src="js/perfil.js?v=2"></script>
+</body>
+</html>

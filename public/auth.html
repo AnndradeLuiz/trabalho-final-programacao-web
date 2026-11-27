@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Entrar ou Cadastrar | Marketplace Universitário UFOPA</title>
+  <meta name="description" content="Acesse sua conta ou cadastre-se com seu e-mail institucional @discente.ufopa.edu.br para anunciar, favoritar e negociar no campus.">
+  <meta property="og:title" content="Entrar ou Cadastrar | Vitrine UFOPA">
+  <meta property="og:description" content="Validação institucional por e-mail @discente.ufopa.edu.br.">
+  <meta property="og:type" content="website">
+  <link rel="stylesheet" href="css/tokens.css?v=15">
+  <link rel="stylesheet" href="css/base.css?v=15">
+  <link rel="stylesheet" href="css/components.css?v=15">
+</head>
+<body>
+  <a href="#conteudo-principal" class="skip-link">Ir para o conteúdo principal</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-mark" aria-hidden="true">U</span>
+        <span>Vitrine UFOPA</span>
+      </a>
+      <nav aria-label="Navegação principal">
+        <ul class="nav-links">
+          <li><a href="index.html">Voltar para a vitrine</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo-principal" class="wrap" style="padding-block:2.25rem; max-width:34rem;">
+    <h1 style="margin-top:0; text-align:center;">Acesso do Discente UFOPA</h1>
+    <p style="text-align:center; color:var(--cor-texto-secundario);">
+      Utilize seu e-mail institucional <strong>@discente.ufopa.edu.br</strong> para entrar ou criar sua conta.
+    </p>
+
+    <section id="secao-login" class="painel-box" aria-labelledby="titulo-login">
+      <h2 id="titulo-login" style="margin-top:0;">Entrar na sua conta</h2>
+      <form id="form-login">
+        <div class="form-grupo">
+          <label for="login-email">E-mail institucional</label>
+          <input type="email" id="login-email" name="email" required placeholder="seu.nome@discente.ufopa.edu.br">
+        </div>
+        <div class="form-grupo">
+          <label for="login-senha">Senha</label>
+          <input type="password" id="login-senha" name="senha" required minlength="6">
+        </div>
+        <button type="submit" class="btn btn-accent" style="width:100%;">Entrar</button>
+      </form>
+
+      <div style="margin-top:1.25rem; padding-top:1rem; border-top:1px solid var(--cor-borda); text-align:center;">
+        <p style="margin:0 0 0.6rem; font-size:0.92rem;">Ainda não tem uma conta?</p>
+        <button type="button" id="btn-mostrar-cadastro" class="btn btn-secondary" style="width:100%;">
+          Clique aqui para se cadastrar
+        </button>
+      </div>
+    </section>
+
+    <section id="secao-cadastro" class="painel-box" aria-labelledby="titulo-cadastro" hidden>
+      <h2 id="titulo-cadastro" style="margin-top:0;">Criar conta (Validação UFOPA)</h2>
+      <form id="form-cadastro">
+        <div class="form-grupo">
+          <label for="cad-nome">Nome completo</label>
+          <input type="text" id="cad-nome" name="nome" required>
+        </div>
+        <div class="form-grupo">
+          <label for="cad-cpf">CPF</label>
+          <input type="text" id="cad-cpf" name="cpf" required placeholder="000.000.000-00">
+        </div>
+        <div class="form-grupo">
+          <label for="cad-email">E-mail institucional (@discente.ufopa.edu.br)</label>
+          <input type="email" id="cad-email" name="email" required placeholder="nome.sobrenome@discente.ufopa.edu.br">
+        </div>
+        <div class="form-grupo">
+          <label for="cad-senha">Senha (mínimo 6 caracteres)</label>
+          <input type="password" id="cad-senha" name="senha" required minlength="6">
+        </div>
+        <div class="form-grupo">
+          <label for="cad-curso">Curso</label>
+          <select id="cad-curso" name="curso" required>
+            <option value="">Selecione o curso</option>
+            <option value="Sistemas de Informação">Sistemas de Informação</option>
+            <option value="Ciência da Computação">Ciência da Computação</option>
+            <option value="Biotecnologia">Biotecnologia</option>
+            <option value="Engenharia Florestal">Engenharia Florestal</option>
+            <option value="Agronomia">Agronomia</option>
+            <option value="Direito">Direito</option>
+            <option value="Engenharia Física">Engenharia Física</option>
+            <option value="Gestão Ambiental">Gestão Ambiental</option>
+            <option value="Letras">Letras</option>
+            <option value="Pedagogia">Pedagogia</option>
+            <option value="Zootecnia">Zootecnia</option>
+          </select>
+        </div>
+        <div class="form-grupo">
+          <label for="cad-campus">Campus</label>
+          <select id="cad-campus" name="campus" required>
+            <option value="">Selecione o campus</option>
+            <option value="UFOPA Tapajós">UFOPA Tapajós</option>
+            <option value="UFOPA Rondon">UFOPA Rondon</option>
+          </select>
+        </div>
+          <fieldset class="form-grupo" style="border:none; padding:0;">
+            <legend style="font-weight:700; font-size:0.88rem; margin-bottom:0.35rem;">Dias e horários na universidade</legend>
+            <div id="cad-disponibilidade-bloco"></div>
+          </fieldset>
+        <div class="form-grupo">
+          <label for="cad-foto">Foto de perfil (opcional, até 5 MB)</label>
+          <input type="file" id="cad-foto" name="foto_perfil" accept="image/jpeg,image/png,image/webp">
+        </div>
+        <div style="display:flex; align-items:flex-start; gap:0.5rem; margin-bottom:1rem;">
+          <input type="checkbox" id="cad-termos" name="aceite_termos" required style="width:22px; height:22px; margin-top:2px;">
+          <label for="cad-termos">
+            Li e aceito os <a href="termos.html" target="_blank" rel="noopener">Termos de Uso</a> e a
+            <a href="privacidade.html" target="_blank" rel="noopener">Política de Privacidade</a>.
+          </label>
+        </div>
+        <button type="submit" class="btn btn-accent" style="width:100%;">Validar e Cadastrar</button>
+      </form>
+
+      <div style="margin-top:1.25rem; padding-top:1rem; border-top:1px solid var(--cor-borda); text-align:center;">
+        <p style="margin:0 0 0.6rem; font-size:0.92rem;">Já possui cadastro?</p>
+        <button type="button" id="btn-mostrar-login" class="btn btn-secondary" style="width:100%;">
+          Voltar para o login
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p style="margin:0;">Marketplace Universitário UFOPA</p>
+      <nav aria-label="Links institucionais">
+        <ul class="footer-links">
+          <li><a href="privacidade.html">Política de Privacidade</a></li>
+          <li><a href="termos.html">Termos de Uso</a></li>
+        </ul>
+      </nav>
+    </div>
+  </footer>
+
+  <script type="module" src="js/auth.js"></script>
+</body>
+</html>

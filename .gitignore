@@ -1,0 +1,11 @@
+node_modules/
+.env
+*.zip
+*.rar
+*.log
+.DS_Store
+Thumbs.db
+uploads/*
+!uploads/.gitkeep
+.taste-skill/
+.agents/

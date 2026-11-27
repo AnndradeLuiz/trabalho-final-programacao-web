@@ -1,0 +1,32 @@
+:root {
+  /* Paleta Vitrine UFOPA — Preto (#000000), Branco (#FFFFFF) e Verde-Limão (#CBF615) */
+  --cor-creme: #FFFFFF;
+  --cor-verde: #000000;
+  --cor-rosa: #CBF615;
+
+  /* Derivados de superfície, borda e estados */
+  --cor-superficie: #FFFFFF;
+  --cor-borda: #E2E2E2;
+  --cor-placeholder: #F4F4F5;
+  --cor-rosa-hover: #B6DF0D;
+  --cor-texto-sobre-rosa: #000000;
+  --cor-texto-sobre-verde: #FFFFFF;
+  --cor-texto-secundario: #3F3F46;
+  --cor-erro: #B91C1C;
+  --cor-erro-fundo: #FEE2E2;
+
+  /* Tipografia */
+  --fonte-display: "DM Serif Display", Georgia, "Times New Roman", serif;
+  --fonte-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --fonte-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* Raios, Sombras e Espaçamento */
+  --radius-card: 16px;
+  --radius-media: 12px;
+  --radius-btn: 10px;
+  --radius-pill: 999px;
+  --sombra-card: 0 4px 14px rgba(0, 0, 0, 0.06);
+  --sombra-card-hover: 0 12px 26px rgba(0, 0, 0, 0.14);
+  --max-wrap: 1240px;
+  --gap: 1.25rem;
+}
