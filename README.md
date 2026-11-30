@@ -11,6 +11,8 @@
 - **Davi da Silva Souza**
 - **João Gabriel Vasconcelos Trindade**
 - **Luiz Eduardo Eletério de Andrade**
+- **Matheus Linhares Teixeira**
+- **Victor dos Santos Ferreira**
 
 ---
 

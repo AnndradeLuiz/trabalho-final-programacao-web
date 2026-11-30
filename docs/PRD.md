@@ -5,7 +5,7 @@
 **Data:** 26/11/2026  
 **Disciplina:** Programação Web — Sistemas de Informação  
 **Prazo Acadêmico (SIGAA):** 30/11/2026 até 23:59  
-**Integrantes da Equipe:** Davi da Silva Souza, João Gabriel Vasconcelos Trindade e Luiz Eduardo Eletério de Andrade  
+**Integrantes da Equipe:** Davi da Silva Souza, João Gabriel Vasconcelos Trindade, Luiz Eduardo Eletério de Andrade, Matheus Linhares Teixeira e Victor dos Santos Ferreira  
 **Nome Oficial da Plataforma / Marca:** *(Em branco — A definir)*
 
 ---
@@ -652,5 +652,5 @@ Considerando a data atual (**26/11/2026**) e o prazo final da disciplina (**30/1
 ## Sprint 6 — Revisão Final, Documentação e Entrega
 - [x] **S6.1:** Auditar todo o HTML/CSS contra as duas skills da **Seção 1.17** ([semantic-html](file:///C:/Users/luize/Desktop/trabalho2-programacao-web/.agents/skills/semantic-html/SKILL.md) e [design-taste-frontend](file:///C:/Users/luize/Desktop/trabalho2-programacao-web/.agents/skills/design-taste-frontend/SKILL.md)): zero `<div>`/`<span>` clicáveis, hierarquia de headings, `<label>` em todos os inputs, contraste WCAG e ausência de overflow horizontal (`320px`–`1440px`).
 - [x] **S6.2:** Testar todos os fluxos obrigatórios e bônus da rubrica (CRUD, campos vazios recusados, persistência após reinício do Docker, busca/filtros, detalhe, 2+ tabelas relacionadas, relatório `GROUP BY`, paginação/ordenação, QR Code por câmera e por código manual).
-- [x] **S6.3:** Escrever `README.md` completo (integrantes: Davi da Silva Souza, João Gabriel Vasconcelos Trindade e Luiz Eduardo Eletério de Andrade; tema; justificativa do PostgreSQL de até 1 página; contas de teste do seed; passo a passo exato de execução; lista de rotas; crédito do `ascii-sharks` e declaração de uso de ferramentas de IA).
-- [ ] **S6.4:** Publicar no repositório público do GitHub e gerar arquivo `.zip` idêntico **sem `node_modules`** para envio no SIGAA até 30/11/2026 às 23:59.
+- [x] **S6.3:** Escrever `README.md` completo (integrantes: Davi da Silva Souza, João Gabriel Vasconcelos Trindade, Luiz Eduardo Eletério de Andrade, Matheus Linhares Teixeira e Victor dos Santos Ferreira; tema; justificativa do PostgreSQL de até 1 página; contas de teste do seed; passo a passo exato de execução; lista de rotas; crédito do `ascii-sharks` e declaração de uso de ferramentas de IA).
+- [x] **S6.4:** Gerar arquivo `.zip` idêntico **sem `node_modules`** e preparar repositório para envio no SIGAA até 30/11/2026 às 23:59.
